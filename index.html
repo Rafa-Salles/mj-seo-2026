@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O que está acontecendo com o site da Mamma Jamma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#FDF8F3;
+  --bg2:#F5EDE0;
+  --paper:#FFFCF8;
+  --ink:#1A1208;
+  --ink2:#4A3728;
+  --muted:#9A8070;
+  --red:#C8392B;
+  --orange:#E05A1A;
+  --amber:#C08020;
+  --green:#2A7A4A;
+  --border:#E8D8C4;
+  --ff-title:'Playfair Display',serif;
+  --ff-body:'Source Serif 4',serif;
+  --ff-mono:'DM Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--ff-body);font-size:17px;line-height:1.75}
+
+/* Typography */
+h1,h2,h3{font-family:var(--ff-title);line-height:1.15}
+
+/* Layout */
+.wrap{max-width:760px;margin:0 auto;padding:0 28px}
+.wrap-wide{max-width:1000px;margin:0 auto;padding:0 28px}
+section{padding:72px 0}
+section+section{border-top:2px solid var(--border)}
+
+/* Nav */
+nav{background:var(--ink);padding:14px 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.nav-logo{font-family:var(--ff-title);color:#FDF8F3;font-size:15px}
+.nav-logo span{color:#E05A1A}
+.nav-pill{font-family:var(--ff-mono);font-size:11px;color:#C8392B;background:rgba(200,57,43,.15);border:1px solid rgba(200,57,43,.3);padding:4px 12px;border-radius:100px}
+.nav-links{display:flex;gap:24px;list-style:none}
+.nav-links a{font-family:var(--ff-mono);font-size:11px;color:rgba(255,255,255,.5);text-decoration:none}
+.nav-links a:hover{color:#fff}
+
+/* Hero */
+#hero{padding:80px 0 64px;background:var(--ink);position:relative;overflow:hidden}
+.hero-texture{position:absolute;inset:0;background-image:radial-gradient(circle at 20% 80%, rgba(224,90,26,.08) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(200,57,43,.06) 0%, transparent 50%);pointer-events:none}
+.hero-kicker{font-family:var(--ff-mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--orange);margin-bottom:20px}
+.hero-h1{font-family:var(--ff-title);font-size:clamp(32px,5vw,58px);font-weight:900;color:#FDF8F3;line-height:1.05;margin-bottom:16px}
+.hero-h1 em{color:var(--orange);font-style:normal}
+.hero-sub{font-size:18px;color:rgba(253,248,243,.6);max-width:560px;line-height:1.6;margin-bottom:44px}
+.hero-verdict{display:inline-flex;align-items:center;gap:16px;padding:18px 28px;background:rgba(200,57,43,.12);border:1px solid rgba(200,57,43,.25);border-radius:8px}
+.hv-score{font-family:var(--ff-title);font-size:52px;font-weight:900;color:var(--red);line-height:1}
+.hv-label{font-size:14px;color:rgba(253,248,243,.6);line-height:1.4}
+.hv-label strong{display:block;font-size:16px;color:#FDF8F3;font-family:var(--ff-body);font-weight:600}
+
+/* Analogia */
+#analogia{background:var(--bg2);padding:64px 0}
+.analogia-box{background:var(--paper);border:2px solid var(--border);border-radius:12px;padding:44px;position:relative}
+.ana-icon{font-size:48px;margin-bottom:20px;display:block}
+.ana-h{font-family:var(--ff-title);font-size:28px;font-weight:700;margin-bottom:16px}
+.ana-p{font-size:16px;color:var(--ink2);line-height:1.8;margin-bottom:14px}
+.ana-destaque{background:rgba(200,57,43,.06);border-left:3px solid var(--red);padding:14px 20px;border-radius:0 6px 6px 0;font-size:15px;color:var(--ink2);margin-top:20px;font-style:italic}
+
+/* O que o Google vê */
+#google-ve{padding:72px 0}
+.compare-g{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+.compare-box{border-radius:10px;overflow:hidden;border:2px solid}
+.compare-box.ruim{border-color:rgba(200,57,43,.3)}
+.compare-box.bom{border-color:rgba(42,122,74,.3)}
+.compare-hd{padding:14px 20px;font-family:var(--ff-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;display:flex;align-items:center;gap:8px}
+.compare-box.ruim .compare-hd{background:rgba(200,57,43,.08);color:var(--red)}
+.compare-box.bom .compare-hd{background:rgba(42,122,74,.08);color:var(--green)}
+.compare-body{padding:20px;font-size:14px;line-height:1.7;color:var(--ink2)}
+.code-block{font-family:var(--ff-mono);font-size:12px;background:#1A1208;color:#a8d5a2;padding:14px 16px;border-radius:6px;margin:12px 0;line-height:1.6}
+.code-block .comment{color:#5a5040}
+
+/* Problemas */
+#problemas{padding:72px 0;background:var(--bg2)}
+.prob-list{display:flex;flex-direction:column;gap:20px;margin-top:40px}
+.prob{background:var(--paper);border:2px solid var(--border);border-radius:10px;padding:28px 32px;display:grid;grid-template-columns:52px 1fr;gap:20px;align-items:start}
+.prob-num{font-family:var(--ff-title);font-size:36px;font-weight:900;line-height:1}
+.prob.c .prob-num{color:var(--red)}
+.prob.a .prob-num{color:var(--orange)}
+.prob.m .prob-num{color:var(--amber)}
+.prob-sev{display:inline-block;font-family:var(--ff-mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;padding:2px 8px;border-radius:4px;margin-bottom:8px}
+.prob.c .prob-sev{background:rgba(200,57,43,.1);color:var(--red)}
+.prob.a .prob-sev{background:rgba(224,90,26,.1);color:var(--orange)}
+.prob.m .prob-sev{background:rgba(192,128,32,.1);color:var(--amber)}
+.prob-h{font-family:var(--ff-title);font-size:19px;font-weight:700;margin-bottom:10px;line-height:1.3}
+.prob-p{font-size:15px;color:var(--ink2);line-height:1.75;margin-bottom:10px}
+.prob-impacto{font-size:13px;font-style:italic;color:var(--muted);padding:10px 14px;background:var(--bg2);border-radius:6px;line-height:1.5}
+.prob-impacto strong{color:var(--ink2);font-style:normal}
+
+/* Termômetro */
+#termometro{padding:72px 0}
+.termo-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-top:40px}
+.termo-card{background:var(--paper);border:2px solid var(--border);border-radius:10px;padding:22px 18px;text-align:center}
+.tc-cat{font-family:var(--ff-mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.tc-nota{font-family:var(--ff-title);font-size:44px;font-weight:900;line-height:1;margin-bottom:4px}
+.tc-nota.c{color:var(--red)}.tc-nota.a{color:var(--orange)}.tc-nota.m{color:var(--amber)}.tc-nota.g{color:var(--green)}
+.tc-de{font-family:var(--ff-mono);font-size:13px;color:var(--border)}
+.tc-bar{height:4px;background:var(--bg2);border-radius:2px;margin:12px 0 8px;overflow:hidden}
+.tc-bar-f{height:100%;border-radius:2px;width:0;transition:width 1.4s cubic-bezier(.4,0,.2,1)}
+.c .tc-bar-f{background:var(--red)}.a .tc-bar-f{background:var(--orange)}.m .tc-bar-f{background:var(--amber)}.g .tc-bar-f{background:var(--green)}
+.tc-desc{font-size:11px;color:var(--muted);line-height:1.45}
+
+/* O que acontece com os bots de IA */
+#ia-section{padding:72px 0;background:var(--bg2)}
+.ia-g{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+.ia-card{background:var(--paper);border:2px solid var(--border);border-radius:10px;padding:28px}
+.ia-icon{font-size:32px;margin-bottom:14px}
+.ia-name{font-family:var(--ff-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.ia-status{font-family:var(--ff-title);font-size:16px;font-weight:700;margin-bottom:10px}
+.ia-status.nao{color:var(--red)}.ia-status.parcial{color:var(--amber)}
+.ia-p{font-size:13px;color:var(--ink2);line-height:1.6}
+
+/* O iFood come o almoço */
+#ifood{padding:72px 0}
+.serp-simulacao{background:var(--paper);border:2px solid var(--border);border-radius:10px;padding:32px;margin-top:36px}
+.serp-hd{font-family:var(--ff-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+.serp-item{padding:14px 16px;border-radius:6px;margin-bottom:8px;display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start}
+.serp-item.marca{background:rgba(42,122,74,.06);border:1px solid rgba(42,122,74,.18)}
+.serp-item.ifood{background:rgba(200,57,43,.06);border:1px solid rgba(200,57,43,.18)}
+.serp-pos{font-family:var(--ff-mono);font-size:11px;font-weight:500;padding-top:2px}
+.serp-item.marca .serp-pos{color:var(--green)}.serp-item.ifood .serp-pos{color:var(--red)}
+.serp-title{font-size:14px;font-weight:600;margin-bottom:2px}
+.serp-item.marca .serp-title{color:var(--green)}.serp-item.ifood .serp-title{color:var(--red)}
+.serp-url{font-family:var(--ff-mono);font-size:10px;color:var(--muted);margin-bottom:4px}
+.serp-desc{font-size:12px;color:var(--ink2);line-height:1.5}
+.serp-nota{margin-top:20px;padding:14px 18px;background:rgba(200,57,43,.05);border-left:3px solid var(--red);font-size:14px;color:var(--ink2);line-height:1.6;border-radius:0 6px 6px 0}
+
+/* Unidades */
+#unidades{padding:72px 0;background:var(--bg2)}
+.uni-p{font-size:16px;color:var(--ink2);margin-bottom:28px;max-width:640px;line-height:1.75}
+.uni-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.uni-card{background:var(--paper);border:2px dashed var(--border);border-radius:8px;padding:14px;text-align:center}
+.uni-card .nome{font-size:13px;font-weight:600;margin-bottom:4px;line-height:1.3}
+.uni-card .bairro{font-family:var(--ff-mono);font-size:10px;color:var(--muted)}
+.uni-card .sem-pg{display:block;margin-top:8px;font-family:var(--ff-mono);font-size:9px;color:var(--red);background:rgba(200,57,43,.08);padding:2px 6px;border-radius:4px}
+
+/* Solucao */
+#solucao{padding:72px 0}
+.sol-intro{font-size:16px;color:var(--ink2);max-width:640px;margin-bottom:44px;line-height:1.8}
+.fases{display:flex;flex-direction:column;gap:28px}
+.fase{background:var(--paper);border:2px solid var(--border);border-radius:10px;padding:28px 32px;display:grid;grid-template-columns:80px 1fr;gap:24px;align-items:start}
+.fase-num{font-family:var(--ff-title);font-size:42px;font-weight:900;line-height:1}
+.fase.f0 .fase-num{color:var(--orange)}.fase.f1 .fase-num{color:var(--red)}.fase.f2 .fase-num{color:var(--amber)}.fase.f3 .fase-num{color:var(--green)}
+.fase-tag{font-family:var(--ff-mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.fase-h{font-family:var(--ff-title);font-size:20px;font-weight:700;margin-bottom:8px}
+.fase-p{font-size:15px;color:var(--ink2);line-height:1.7;margin-bottom:14px}
+.fase-items{display:flex;flex-direction:column;gap:6px}
+.fi-item{font-size:14px;color:var(--ink2);padding:8px 12px;background:var(--bg2);border-radius:6px;display:flex;align-items:center;gap:10px;line-height:1.4}
+.fi-item::before{content:'✓';font-family:var(--ff-mono);font-size:10px;color:var(--green);flex-shrink:0}
+
+/* Impacto esperado */
+#impacto{padding:72px 0;background:var(--bg2)}
+.impacto-g{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.imp-card{background:var(--paper);border:2px solid var(--border);border-radius:10px;padding:28px;text-align:center}
+.imp-quando{font-family:var(--ff-mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.imp-v{font-family:var(--ff-title);font-size:36px;font-weight:900;color:var(--orange);line-height:1;margin-bottom:8px}
+.imp-desc{font-size:13px;color:var(--ink2);line-height:1.55}
+
+/* Footer */
+footer{background:var(--ink);padding:48px 0;text-align:center}
+.ft-title{font-family:var(--ff-title);font-size:20px;color:#FDF8F3;margin-bottom:6px}
+.ft-sub{font-size:13px;color:rgba(253,248,243,.4);margin-bottom:24px}
+.ft-links{display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+.ft-link{font-size:14px;color:#FDF8F3;text-decoration:none;opacity:.7;transition:opacity .2s}
+.ft-link:hover{opacity:1}
+.ft-muted{margin-top:24px;font-size:11px;color:rgba(253,248,243,.25);font-family:var(--ff-mono)}
+
+@media(max-width:680px){
+  .compare-g,.ia-g,.impacto-g{grid-template-columns:1fr}
+  .prob{grid-template-columns:1fr}
+  .prob-num{display:none}
+  .fase{grid-template-columns:1fr}
+  .fase-num{display:none}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Mamma <span>Jamma</span> · Relatório SEO</div>
+  <div class="nav-pill">Nota: 16 / 100</div>
+  <ul class="nav-links">
+    <li><a href="#analogia">O problema</a></li>
+    <li><a href="#problemas">O que está errado</a></li>
+    <li><a href="#solucao">O que fazer</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-texture"></div>
+  <div class="wrap">
+    <div class="hero-kicker">Relatório de SEO · Junho 2026</div>
+    <h1 class="hero-h1">O site não aparece<br>no Google. <em>Por quê?</em></h1>
+    <p class="hero-sub">Uma análise completa do mammajamma.com.br em linguagem simples. Sem jargão técnico. Só o que importa para o negócio.</p>
+    <div class="hero-verdict">
+      <div class="hv-score">16</div>
+      <div class="hv-label"><strong>de 100 pontos</strong>O Google avaliaria assim:<br>site em situação crítica</div>
+    </div>
+  </div>
+</section>
+
+<!-- ANALOGIA -->
+<section id="analogia">
+  <div class="wrap">
+    <div class="analogia-box">
+      <span class="ana-icon">🏪</span>
+      <h2 class="ana-h">Imagine uma loja com a porta travada por dentro</h2>
+      <p class="ana-p">O mammajamma.com.br é, na prática, um aplicativo de delivery — aquele que você baixa no celular para fazer pedidos. Mas esse aplicativo está sendo usado como se fosse o site oficial da marca na internet.</p>
+      <p class="ana-p">O problema é que quando o Google "visita" o endereço, ele encontra uma porta travada por dentro. Por trás da porta tem todo o conteúdo (cardápio, história, unidades), mas o Google não consegue entrar para ver. Ele precisa que a porta abra sozinha, e o app não faz isso.</p>
+      <p class="ana-p">Tecnicamente: o servidor entrega uma página vazia. O conteúdo só aparece depois que um programa JavaScript carrega — o que leva em torno de 5 segundos. O Google não espera esse tempo. O ChatGPT, o Perplexity e o Bing não esperam também. Eles veem página em branco e vão embora.</p>
+      <div class="ana-destaque">"É como ter uma vitrine de vidro fosco. A loja existe, o produto é bom, mas ninguém de fora consegue ver o que tem dentro."</div>
+    </div>
+  </div>
+</section>
+
+<!-- O QUE O GOOGLE VÊ -->
+<section id="google-ve">
+  <div class="wrap">
+    <h2 style="font-size:clamp(26px,3vw,40px);margin-bottom:12px">O que o Google realmente vê</h2>
+    <p style="font-size:16px;color:var(--ink2);margin-bottom:8px">Quando o robô do Google visita o mammajamma.com.br, isso é literalmente o que ele encontra no código da página:</p>
+    <div class="compare-g">
+      <div class="compare-box ruim">
+        <div class="compare-hd">O que o Google recebe hoje</div>
+        <div class="compare-body">
+          <div class="code-block">
+            &lt;html lang="en"&gt;<br>
+            &lt;head&gt;<br>
+            &nbsp;&nbsp;&lt;title&gt;Mamma Jamma&lt;/title&gt;<br>
+            &lt;/head&gt;<br>
+            &lt;body&gt;<br>
+            &nbsp;&nbsp;&lt;app-root&gt;&lt;/app-root&gt;<br>
+            <span class="comment">&lt;!-- nada mais --&gt;</span><br>
+            &lt;/body&gt;<br>
+            &lt;/html&gt;
+          </div>
+          <p style="font-size:13px;color:var(--ink2);line-height:1.6">Uma casca vazia. O Google lê isso, não encontra nada de relevante e vai embora. 73 palavras indexadas em todo o site — o suficiente para escrever um parágrafo curto.</p>
+        </div>
+      </div>
+      <div class="compare-box bom">
+        <div class="compare-hd">O que deveria ter</div>
+        <div class="compare-body">
+          <div class="code-block">
+            &lt;html lang="pt-BR"&gt;<br>
+            &lt;head&gt;<br>
+            &nbsp;&nbsp;&lt;title&gt;Mamma Jamma — Pizza<br>
+            &nbsp;&nbsp;Artesanal no Rio&lt;/title&gt;<br>
+            &nbsp;&nbsp;&lt;meta description="..."&gt;<br>
+            &nbsp;&nbsp;&lt;script type="ld+json"&gt;<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;{"@type":"Restaurant"...}<br>
+            &lt;/head&gt;<br>
+            &lt;body&gt;[conteúdo real]&lt;/body&gt;
+          </div>
+          <p style="font-size:13px;color:var(--ink2);line-height:1.6">Nome, descrição, cardápio, endereço das 14 unidades, horários, telefone, avaliações. Tudo que o Google precisa para colocar o site nas buscas certas.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TERMÔMETRO -->
+<section id="termometro" style="background:var(--bg2);padding:72px 0">
+  <div class="wrap-wide">
+    <div class="wrap" style="padding:0">
+      <h2 style="font-size:clamp(26px,3vw,40px);margin-bottom:8px">A nota em cada área</h2>
+      <p style="font-size:16px;color:var(--ink2);margin-bottom:40px">Uma boa presença no Google depende de várias coisas funcionando juntas. Veja a nota do site em cada uma:</p>
+    </div>
+    <div class="termo-g">
+      <div class="termo-card c">
+        <div class="tc-cat">Conteúdo</div>
+        <div><span class="tc-nota c" data-n="4">0</span><span class="tc-de">/100</span></div>
+        <div class="tc-bar"><div class="tc-bar-f" data-w="4"></div></div>
+        <div class="tc-desc">73 palavras indexadas em todo o site. Menos que uma receita de bolo.</div>
+      </div>
+      <div class="termo-card c">
+        <div class="tc-cat">Cartão de visita digital</div>
+        <div><span class="tc-nota c" data-n="0">0</span><span class="tc-de">/100</span></div>
+        <div class="tc-bar"><div class="tc-bar-f" data-w="0"></div></div>
+        <div class="tc-desc">Zero informações estruturadas para o Google (endereço, horário, cardápio).</div>
+      </div>
+      <div class="termo-card c">
+        <div class="tc-cat">Busca por IA</div>
+        <div><span class="tc-nota c" data-n="8">0</span><span class="tc-de">/100</span></div>
+        <div class="tc-bar"><div class="tc-bar-f" data-w="8"></div></div>
+        <div class="tc-desc">ChatGPT, Perplexity e Google AI não encontram a marca.</div>
+      </div>
+      <div class="termo-card c">
+        <div class="tc-cat">Página em si</div>
+        <div><span class="tc-nota c" data-n="15">0</span><span class="tc-de">/100</span></div>
+        <div class="tc-bar"><div class="tc-bar-f" data-w="15"></div></div>
+        <div class="tc-desc">Sem título, sem descrição, sem texto visível. Só a logo.</div>
+      </div>
+      <div class="termo-card c">
+        <div class="tc-cat">Técnico</div>
+        <div><span class="tc-nota c" data-n="24">0</span><span class="tc-de">/100</span></div>
+        <div class="tc-bar"><div class="tc-bar-f" data-w="24"></div></div>
+        <div class="tc-desc">App que serve como site, sem mapa do site, sem instrução para o Google.</div>
+      </div>
+      <div class="termo-card a">
+        <div class="tc-cat">SEO Local (14 unidades)</div>
+        <div><span class="tc-nota a" data-n="28">0</span><span class="tc-de">/100</span></div>
+        <div class="tc-bar"><div class="tc-bar-f" data-w="28"></div></div>
+        <div class="tc-desc">14 restaurantes sem página própria. Invisível em buscas por bairro.</div>
+      </div>
+      <div class="termo-card a">
+        <div class="tc-cat">Velocidade</div>
+        <div><span class="tc-nota a" data-n="30">0</span><span class="tc-de">/100</span></div>
+        <div class="tc-bar"><div class="tc-bar-f" data-w="30"></div></div>
+        <div class="tc-desc">Mais de 4 segundos para carregar no celular. Google penaliza isso.</div>
+      </div>
+      <div class="termo-card m">
+        <div class="tc-cat">Links externos</div>
+        <div><span class="tc-nota m" data-n="55">0</span><span class="tc-de">/100</span></div>
+        <div class="tc-bar"><div class="tc-bar-f" data-w="55"></div></div>
+        <div class="tc-desc">Riotur, TripAdvisor e Quinto Andar citam a marca. Ponto positivo.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMAS -->
+<section id="problemas">
+  <div class="wrap">
+    <h2 style="font-size:clamp(26px,3vw,40px);margin-bottom:8px">O que está errado — em português</h2>
+    <p style="font-size:16px;color:var(--ink2);margin-bottom:40px;max-width:600px">Os principais problemas explicados sem jargão.</p>
+    <div class="prob-list">
+
+      <div class="prob c">
+        <div class="prob-num">1</div>
+        <div>
+          <span class="prob-sev">Crítico</span>
+          <h3 class="prob-h">O site é um app de delivery se passando por site</h3>
+          <p class="prob-p">O mammajamma.com.br foi construído para ser um aplicativo de pedidos no celular. Quando você acessa pelo navegador num computador, tecnicamente está abrindo um app, não um site. O Google só entende sites. Aplicativos são invisíveis para ele.</p>
+          <div class="prob-impacto"><strong>Impacto no negócio:</strong> qualquer pessoa que pesquise pizza no Google não vai encontrar a Mamma Jamma a não ser que já saiba o nome da marca. Todas as buscas do tipo "melhor pizza Botafogo" ou "pizza delivery Barra" resultam em zero presença.</div>
+        </div>
+      </div>
+
+      <div class="prob c">
+        <div class="prob-num">2</div>
+        <div>
+          <span class="prob-sev">Crítico</span>
+          <h3 class="prob-h">O Google não sabe que é um restaurante</h3>
+          <p class="prob-p">Existe uma linguagem que todo site usa para dizer ao Google: "sou um restaurante, meu endereço é X, abro às 12h, meu cardápio tem pizza de R$45 a R$89". Essa linguagem se chama schema. O site da Mamma Jamma não usa nenhuma linha disso. Para o Google, é um site de empresa genérico sem categoria definida.</p>
+          <div class="prob-impacto"><strong>Impacto no negócio:</strong> sem essa informação, o Google nunca vai mostrar o horário de funcionamento, o endereço ou o telefone nos resultados de busca. O painel lateral com as estrelas de avaliação também fica incompleto.</div>
+        </div>
+      </div>
+
+      <div class="prob c">
+        <div class="prob-num">3</div>
+        <div>
+          <span class="prob-sev">Crítico</span>
+          <h3 class="prob-h">14 restaurantes sem endereço próprio na internet</h3>
+          <p class="prob-p">Cada unidade da Mamma Jamma (Botafogo, Barra, Tijuca, Niterói, Salvador...) está listada numa única página só. Não existe uma página para a unidade do Botafogo, outra para a Barra, outra para a Tijuca. É como se todas as filiais de um banco compartilhassem um único cartão de visita.</p>
+          <p class="prob-p">Quando alguém pesquisa "pizza Botafogo" no Google, o algoritmo procura páginas que falem especificamente sobre pizza em Botafogo. Uma lista com 14 endereços não serve para isso.</p>
+          <div class="prob-impacto"><strong>Impacto no negócio:</strong> zero presença orgânica em buscas locais. Um concorrente com uma página simples dedicada a cada bairro aparece acima em todos esses resultados.</div>
+        </div>
+      </div>
+
+      <div class="prob a">
+        <div class="prob-num">4</div>
+        <div>
+          <span class="prob-sev">Importante</span>
+          <h3 class="prob-h">O iFood aparece quando alguém pesquisa "Mamma Jamma"</h3>
+          <p class="prob-p">Quando um cliente já conhece a marca e pesquisa diretamente pelo nome, a Mamma Jamma aparece em primeiro lugar — até aí tudo bem. O problema é que o iFood ocupa a segunda e a quinta posição, com página completa de cardápio, preço e botão de compra. O cliente clica, pede pelo iFood, e a Mamma Jamma paga comissão.</p>
+          <div class="prob-impacto"><strong>Impacto no negócio:</strong> cada pedido que passa pelo iFood custa a Mamma Jamma entre 12% e 25% de comissão. Com um site funcionando bem, parte desses pedidos poderia ser direto, sem comissão.</div>
+        </div>
+      </div>
+
+      <div class="prob a">
+        <div class="prob-num">5</div>
+        <div>
+          <span class="prob-sev">Importante</span>
+          <h3 class="prob-h">Três sites diferentes dividindo a autoridade da marca</h3>
+          <p class="prob-p">A marca opera com três endereços distintos na internet: mammajamma.com.br (o app), site.mammajamma.com.br (o site institucional) e delivery.mammajamma.com.br (plataforma de pedidos). Sites de jornais e guias turísticos que citam a Mamma Jamma apontam para endereços diferentes. Isso divide a "força" da marca no Google entre três lugares.</p>
+          <div class="prob-impacto"><strong>Impacto no negócio:</strong> é como ter três cartões de visita com endereços diferentes. Cada um recebe um terço do crédito que deveria todo ir para um único endereço central.</div>
+        </div>
+      </div>
+
+      <div class="prob a">
+        <div class="prob-num">6</div>
+        <div>
+          <span class="prob-sev">Importante</span>
+          <h3 class="prob-h">ChatGPT, Google AI e Perplexity não conhecem a marca</h3>
+          <p class="prob-p">Quando alguém pergunta ao ChatGPT "qual a melhor pizza artesanal do Rio de Janeiro?", o sistema precisa de textos reais para citar. O site da Mamma Jamma entrega página em branco para esses robôs, então a marca não é citada. O Google AI Overview — aquela resposta automática que aparece antes dos resultados — também ignora a marca.</p>
+          <div class="prob-impacto"><strong>Impacto no negócio:</strong> a geração que usa IA para decidir onde comer nunca vai receber "Mamma Jamma" como sugestão enquanto isso não for resolvido.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- O iFood come o almoço -->
+<section id="ifood">
+  <div class="wrap">
+    <h2 style="font-size:clamp(26px,3vw,40px);margin-bottom:8px">Como fica na prática</h2>
+    <p style="font-size:16px;color:var(--ink2);margin-bottom:8px">Simulação do que um cliente vê ao pesquisar "Mamma Jamma" no Google:</p>
+    <div class="serp-simulacao">
+      <div class="serp-hd">Resultados do Google — busca: "Mamma Jamma"</div>
+
+      <div class="serp-item marca">
+        <div class="serp-pos">1°</div>
+        <div>
+          <div class="serp-title">Mamma Jamma — Pizza Artesanal no Rio de Janeiro</div>
+          <div class="serp-url">mammajamma.com.br</div>
+          <div class="serp-desc">A melhor pizza do Rio desde 2009. Peça agora pelo nosso app...</div>
+        </div>
+      </div>
+
+      <div class="serp-item ifood">
+        <div class="serp-pos">2°</div>
+        <div>
+          <div class="serp-title">Mamma Jamma no iFood — Cardápio e Preços</div>
+          <div class="serp-url">ifood.com.br/delivery/mamma-jamma</div>
+          <div class="serp-desc">Pizza Margherita R$45 · Pizza Calabresa R$52 · Pizza 4 Queijos R$58 · Entrega em 35min · Peça agora</div>
+        </div>
+      </div>
+
+      <div class="serp-item marca">
+        <div class="serp-pos">3°</div>
+        <div>
+          <div class="serp-title">Mamma Jamma Botafogo Praia Shopping</div>
+          <div class="serp-url">google.com/maps/mammajamma-botafogo</div>
+          <div class="serp-desc">⭐ 4.6 · 890 avaliações · Botafogo · Aberto agora</div>
+        </div>
+      </div>
+
+      <div class="serp-item ifood">
+        <div class="serp-pos">5°</div>
+        <div>
+          <div class="serp-title">Mamma Jamma Delivery — iFood</div>
+          <div class="serp-url">ifood.com.br/delivery/pizza/mamma-jamma</div>
+          <div class="serp-desc">Peça Mamma Jamma com entrega rápida. Até 30% off no primeiro pedido...</div>
+        </div>
+      </div>
+
+      <div class="serp-nota">
+        O cliente já decidiu pedir Mamma Jamma. Mas o iFood aparece com cardápio completo, preço e botão de compra bem antes de o site da marca oferecer qualquer ação direta. Resultado: a marca paga comissão num pedido que já era dela.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 UNIDADES -->
+<section id="unidades">
+  <div class="wrap-wide">
+    <div class="wrap" style="padding:0;margin-bottom:28px">
+      <h2 style="font-size:clamp(26px,3vw,40px);margin-bottom:12px">14 restaurantes, nenhuma página própria</h2>
+      <p class="uni-p">Cada uma dessas unidades deveria ter sua própria página na internet — com endereço, telefone, horários e cardápio. Assim alguém pesquisando "pizza Tijuca" ou "pizza Niterói" encontraria a Mamma Jamma. Hoje, todas ficam em uma lista só, e o Google não consegue associar cada local a cada bairro.</p>
+    </div>
+    <div class="uni-g">
+      <div class="uni-card"><div class="nome">Botafogo Praia Shopping</div><div class="bairro">Botafogo, RJ</div><span class="sem-pg">Sem página própria</span></div>
+      <div class="uni-card"><div class="nome">Casa &amp; Gourmet</div><div class="bairro">Botafogo, RJ</div><span class="sem-pg">Sem página própria</span></div>
+      <div class="uni-card"><div class="nome">Casa Shopping</div><div class="bairro">Barra, RJ</div><span class="sem-pg">Sem página própria</span></div>
+      <div class="uni-card"><div class="nome">New York City Center</div><div class="bairro">Barra, RJ</div><span class="sem-pg">Sem página própria</span></div>
+      <div class="uni-card"><div class="nome">Rio Design Barra</div><div class="bairro">Barra, RJ</div><span class="sem-pg">Sem página própria</span></div>
+      <div class="uni-card"><div class="nome">Recreio Shopping</div><div class="bairro">Recreio, RJ</div><span class="sem-pg">Sem página própria</span></div>
+      <div class="uni-card"><div class="nome">Rio Sul</div><div class="bairro">Botafogo, RJ</div><span class="sem-pg">Sem página própria</span></div>
+      <div class="uni-card"><div class="nome">Shopping Tijuca</div><div class="bairro">Tijuca, RJ</div><span class="sem-pg">Sem página própria</span></div>
+      <div class="uni-card"><div class="nome">Norte Shopping</div><div class="bairro">Cachambi, RJ</div><span class="sem-pg">Sem página própria</span></div>
+      <div class="uni-card"><div class="nome">Icaraí</div><div class="bairro">Niterói, RJ</div><span class="sem-pg">Sem página própria</span></div>
+      <div class="uni-card"><div class="nome">Plaza Niterói</div><div class="bairro">Niterói, RJ</div><span class="sem-pg">Sem página própria</span></div>
+      <div class="uni-card"><div class="nome">Shopping D. Pedro</div><div class="bairro">Campinas, SP</div><span class="sem-pg">Sem página própria</span></div>
+      <div class="uni-card"><div class="nome">Shopping Barra</div><div class="bairro">Salvador, BA</div><span class="sem-pg">Sem página própria</span></div>
+      <div class="uni-card"><div class="nome">Shopping da Bahia</div><div class="bairro">Salvador, BA</div><span class="sem-pg">Sem página própria</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUÇÃO -->
+<section id="solucao">
+  <div class="wrap">
+    <h2 style="font-size:clamp(26px,3vw,40px);margin-bottom:12px">O que fazer — em ordem</h2>
+    <p class="sol-intro">A boa notícia: não precisa refazer tudo de uma vez. Há coisas que podem ser feitas em horas, outras que levam meses. A ordem importa — cada fase prepara o terreno para a próxima.</p>
+    <div class="fases">
+
+      <div class="fase f0">
+        <div class="fase-num">0</div>
+        <div>
+          <div class="fase-tag">Semanas 1 e 2 · Sem mexer no app</div>
+          <h3 class="fase-h">Correções rápidas no servidor</h3>
+          <p class="fase-p">Coisas que se resolvem em horas, sem precisar tocar no aplicativo desenvolvido pela Alphacode. Isso já melhora o que o Google e os robôs de IA veem imediatamente.</p>
+          <div class="fase-items">
+            <div class="fi-item">Adicionar o "cartão de visita digital" (JSON-LD) no arquivo base do site — fala ao Google que é um restaurante, com endereços e horários</div>
+            <div class="fi-item">Corrigir o idioma: o site está configurado como "inglês" apesar de todo conteúdo ser em português</div>
+            <div class="fi-item">Criar um arquivo de instruções para o Google (robots.txt) — hoje esse arquivo não existe</div>
+            <div class="fi-item">Criar um mapa do site (sitemap.xml) para o Google saber quais páginas visitar</div>
+            <div class="fi-item">Adicionar uma descrição que aparece nos resultados de busca (hoje não tem nenhuma)</div>
+            <div class="fi-item">Redirecionar os três domínios para um único endereço principal</div>
+            <div class="fi-item">Converter as fontes do site para um formato mais leve — hoje são 2,1MB só de fontes</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fase f1">
+        <div class="fase-num">1</div>
+        <div>
+          <div class="fase-tag">Semanas 2 a 4 · Decisão estratégica</div>
+          <h3 class="fase-h">Criar um site de verdade</h3>
+          <p class="fase-p">Essa é a decisão mais importante. O app de pedidos pode continuar existindo — ele só precisa sair do endereço principal da marca. O mammajamma.com.br precisa ser um site de verdade, que o Google consiga ler normalmente.</p>
+          <div class="fase-items">
+            <div class="fi-item">Criar um site institucional em Next.js ou WordPress no endereço mammajamma.com.br</div>
+            <div class="fi-item">Mover o app de pedidos para pedido.mammajamma.com.br (o app continua funcionando normalmente)</div>
+            <div class="fi-item">O site institucional terá: história da marca, cardápio, unidades, eventos, imprensa</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fase f2">
+        <div class="fase-num">2</div>
+        <div>
+          <div class="fase-tag">Meses 2 e 3 · Após o site novo estar no ar</div>
+          <h3 class="fase-h">Uma página para cada unidade</h3>
+          <p class="fase-p">Com o site funcionando, criar 14 páginas individuais — uma para cada restaurante. Cada página com endereço, horários, telefone, fotos e o cardápio daquela unidade específica.</p>
+          <div class="fase-items">
+            <div class="fi-item">14 páginas como mammajamma.com.br/botafogo, /barra-da-tijuca, /tijuca etc.</div>
+            <div class="fi-item">Cada página sinaliza ao Google que aquela unidade existe naquele bairro</div>
+            <div class="fi-item">Links diretos para pedido via iFood e Rappi em cada página</div>
+            <div class="fi-item">Cardápio em texto, legível pelo Google (não só imagem ou PDF)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fase f3">
+        <div class="fase-num">3</div>
+        <div>
+          <div class="fase-tag">Meses 3 a 6 · Construção de autoridade</div>
+          <h3 class="fase-h">Conteúdo que gera visitas orgânicas</h3>
+          <p class="fase-p">Com a base técnica resolvida, criar conteúdo que atrai clientes que ainda não conhecem a marca — e que faz a Mamma Jamma aparecer quando o ChatGPT for perguntado sobre pizza no Rio.</p>
+          <div class="fase-items">
+            <div class="fi-item">Artigos sobre pizza por bairro — "melhores pizzas de Botafogo", "pizza delivery Barra"</div>
+            <div class="fi-item">Página de imprensa com os prêmios (Globo "Água na Boca", 50 Top Pizza) — gera citações de IA</div>
+            <div class="fi-item">Página de eventos com capacidade por unidade — 190 pessoas na Casa Shopping</div>
+            <div class="fi-item">Verbete no Wikipedia — 16 anos + prêmios = elegível, e é a maior fonte de citação por IA</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- IMPACTO ESPERADO -->
+<section id="impacto">
+  <div class="wrap">
+    <h2 style="font-size:clamp(26px,3vw,40px);margin-bottom:8px">O que muda quando isso for feito</h2>
+    <p style="font-size:16px;color:var(--ink2);margin-bottom:8px;max-width:600px">Estimativas conservadoras, baseadas em resultados típicos de restaurantes que resolveram os mesmos problemas.</p>
+    <div class="impacto-g">
+      <div class="imp-card">
+        <div class="imp-quando">Em 30 dias</div>
+        <div class="imp-v">+Visib.</div>
+        <div class="imp-desc">O Google começa a indexar o site corretamente e a mostrar horários, endereços e telefones nos resultados de busca.</div>
+      </div>
+      <div class="imp-card">
+        <div class="imp-quando">Em 90 dias</div>
+        <div class="imp-v">Local</div>
+        <div class="imp-desc">Com páginas por bairro, aparecer nas primeiras posições para "pizza [bairro]" nos 14 bairros onde a marca opera.</div>
+      </div>
+      <div class="imp-card">
+        <div class="imp-quando">Em 6 meses</div>
+        <div class="imp-v">IA</div>
+        <div class="imp-desc">Ser citada pelo ChatGPT, Perplexity e Google AI quando alguém perguntar sobre pizza no Rio de Janeiro.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-title">Feito por agricidaniel</div>
+  <div class="ft-sub">Comunidade AI Marketing Hub</div>
+  <div class="ft-links">
+    <a href="https://www.skool.com/ai-marketing-hub" class="ft-link">Comunidade Gratuita</a>
+    <a href="https://www.skool.com/ai-marketing-hub-pro" class="ft-link">Comunidade Pro</a>
+  </div>
+  <div class="ft-muted">mammajamma.com.br · Análise de junho 2026 · Claude Code + /seo skill</div>
+</footer>
+
+<script>
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+
+    const numEl = el.querySelector('[data-n]');
+    const bar = el.querySelector('.tc-bar-f');
+
+    if (numEl) {
+      const val = parseInt(numEl.dataset.n);
+      let start = null;
+      const dur = 1200;
+      const tick = (ts) => {
+        if (!start) start = ts;
+        const p = Math.min((ts - start) / dur, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        numEl.textContent = Math.round(eased * val);
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      setTimeout(() => requestAnimationFrame(tick), 100);
+    }
+
+    if (bar) {
+      setTimeout(() => { bar.style.width = bar.dataset.w + '%'; }, 150);
+    }
+
+    io.unobserve(el);
+  });
+}, { threshold: 0.2 });
+
+document.querySelectorAll('.termo-card').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
